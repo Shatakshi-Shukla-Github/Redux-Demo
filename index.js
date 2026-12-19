@@ -21,13 +21,31 @@ function restockCake(qty) {
     }
 }
 
+function orderIcecream() {
+    //Action:-
+    return {
+        type: ICECREAM_ORDERED,
+        quantity: 1
+    }
+}
+
+function restockIcecream(qty) {
+    return {
+        type: ICECREAM_RESTOCKED,
+        payload: qty
+    }
+}
+
 //Initial State
-const initialState = {
-    numOfCakes: 10
+const initialCakeState = {
+    numOfCakes: 10,
+}
+const initialIceCreamState = {
+    numOfIcecreams: 20
 }
 
 //Reducer(Responsible for determining the state chnages based on action)
-const reducer = (state = initialState, action) => {
+const reducerCake = (state = initialState, action) => {
     switch (action.type) {
         case CAKE_ORDERED:
             return {
@@ -38,6 +56,24 @@ const reducer = (state = initialState, action) => {
             return {
                 ...state,
                 numOfCakes: state.numOfCakes + action.payload
+            }
+        default:
+            return state
+    }
+}
+
+//Reducer for Ice-Cream:-
+const reducerIceCream = (state = initialState, action) => {
+    switch (action.type) {
+        case ICECREAM_ORDERED:
+            return {
+                ...state,
+                numOfIcecreams: state.numOfIcecreams - 1,
+            }
+        case ICECREAM_RESTOCKED:
+            return {
+                ...state,
+                numOfIcecreams: state.numOfIcecreams + action.payload
             }
         default:
             return state
@@ -56,8 +92,12 @@ const unsubscribe = store.subscribe(() => {
 store.dispatch(orderCake())
 store.dispatch(orderCake())
 store.dispatch(orderCake())
-
 store.dispatch(restockCake(3))
+
+store.dispatch(orderIcecream())
+store.dispatch(orderIcecream())
+store.dispatch(orderIcecream())
+store.dispatch(restockIcecream(3))
 
 unsubscribe()
 
