@@ -3,6 +3,7 @@ const createStore = redux.createStore
 
 
 const CAKE_ORDERED = "CAKE_ORDERED"
+const CAKE_RESTOCKED = "CAKE_RESTOCKED"
 
 //Action Creator
 function orderCake() {
@@ -10,6 +11,13 @@ function orderCake() {
     return {
         type: CAKE_ORDERED,
         quantity: 1
+    }
+}
+
+function restockCake(qty) {
+    return {
+        type: CAKE_RESTOCKED,
+        payload: qty
     }
 }
 
@@ -25,6 +33,11 @@ const reducer = (state = initialState, action) => {
             return {
                 ...state,
                 numOfCakes: state.numOfCakes - 1,
+            }
+        case CAKE_RESTOCKED:
+            return {
+                ...state,
+                numOfCakes: state.numOfCakes + action.payload
             }
         default:
             return state
@@ -44,7 +57,10 @@ store.dispatch(orderCake())
 store.dispatch(orderCake())
 store.dispatch(orderCake())
 
+store.dispatch(restockCake(3))
+
 unsubscribe()
+
 
 //Complete Flow of Redux
 //User wants a cake
