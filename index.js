@@ -1,7 +1,12 @@
+const redux = require("redux")
+const createStore = redux.createStore
+
+
 const CAKE_ORDERED = "CAKE_ORDERED"
 
-//Action
+//Action Creator
 function orderCake() {
+    //Action:-
     return {
         type: CAKE_ORDERED,
         quantity: 1
@@ -13,7 +18,7 @@ const initialState = {
     numOfCakes: 10
 }
 
-//Reducer
+//Reducer(Responsible for determining the state chnages based on action)
 const reducer = (state = initialState, action) => {
     switch (action.type) {
         case CAKE_ORDERED:
@@ -26,7 +31,20 @@ const reducer = (state = initialState, action) => {
     }
 }
 
+//Create the store that holds the initialState
+const store = createStore(reducer)
+console.log("Initial State", store.getState())
 
+//Declare the unsubscribe function which holds the subscribe arrow function
+const unsubscribe = store.subscribe(() => {
+    console.log("Updated State:- ", store.getState())
+})
+
+store.dispatch(orderCake())
+store.dispatch(orderCake())
+store.dispatch(orderCake())
+
+unsubscribe()
 
 //Complete Flow of Redux
 //User wants a cake
