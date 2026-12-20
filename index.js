@@ -1,9 +1,11 @@
 const redux = require("redux")
 const createStore = redux.createStore
-
+const combineReducers = redux.combineReducers
 
 const CAKE_ORDERED = "CAKE_ORDERED"
 const CAKE_RESTOCKED = "CAKE_RESTOCKED"
+const ICECREAM_ORDERED = "ICECREAM_ORDERED"
+const ICECREAM_RESTOCKED = "ICECREAM_RESTOCKED"
 
 //Action Creator
 function orderCake() {
@@ -45,7 +47,7 @@ const initialIceCreamState = {
 }
 
 //Reducer(Responsible for determining the state chnages based on action)
-const reducerCake = (state = initialState, action) => {
+const reducerCake = (state = initialCakeState, action) => {
     switch (action.type) {
         case CAKE_ORDERED:
             return {
@@ -63,7 +65,7 @@ const reducerCake = (state = initialState, action) => {
 }
 
 //Reducer for Ice-Cream:-
-const reducerIceCream = (state = initialState, action) => {
+const reducerIceCream = (state = initialIceCreamState, action) => {
     switch (action.type) {
         case ICECREAM_ORDERED:
             return {
@@ -80,8 +82,16 @@ const reducerIceCream = (state = initialState, action) => {
     }
 }
 
+//Combine reducers:-
+const rootReducer = combineReducers(
+    {
+        cake: reducerCake,
+        iceCream: reducerIceCream
+    }
+)
+
 //Create the store that holds the initialState
-const store = createStore(reducer)
+const store = createStore(rootReducer)
 console.log("Initial State", store.getState())
 
 //Declare the unsubscribe function which holds the subscribe arrow function
