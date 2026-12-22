@@ -1,6 +1,9 @@
 const redux = require("redux")
 const createStore = redux.createStore
 const combineReducers = redux.combineReducers
+const applyMiddleware = redux.applyMiddleware
+const reduxLogger = require("redux-logger")
+const logger = reduxLogger.createLogger()
 
 const CAKE_ORDERED = "CAKE_ORDERED"
 const CAKE_RESTOCKED = "CAKE_RESTOCKED"
@@ -91,13 +94,11 @@ const rootReducer = combineReducers(
 )
 
 //Create the store that holds the initialState
-const store = createStore(rootReducer)
+const store = createStore(rootReducer, applyMiddleware(logger))
 console.log("Initial State", store.getState())
 
 //Declare the unsubscribe function which holds the subscribe arrow function
-const unsubscribe = store.subscribe(() => {
-    console.log("Updated State:- ", store.getState())
-})
+const unsubscribe = store.subscribe(() => { })
 
 store.dispatch(orderCake())
 store.dispatch(orderCake())
